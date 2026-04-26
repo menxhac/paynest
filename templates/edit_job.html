@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}Edit Job - PayNest Admin{% endblock %}
+{% block extra_css %}
+<style>
+    .edit-form {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #000000;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        border: 1px solid #333;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #444;
+        border-radius: 8px;
+        font-size: 14px;
+        background: #1a1a1a;
+        color: #ffffff;
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: var(--primary-color);
+        outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: #666;
+    }
+    .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+    .btn-save {
+        background: var(--primary-color);
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: 10px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-cancel:hover {
+        background: #5a6268;
+    }
+    .form-header {
+        margin-bottom: 30px;
+    }
+    .form-header h2 {
+        color: #ffffff;
+        margin: 0;
+    }
+    /* Status badge styling */
+    .status-info {
+        background: #1a1a1a;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .status-info label {
+        color: #888 !important;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        background: #333;
+        color: #fff;
+        border: 1px solid #555;
+        margin-top: 5px;
+    }
+    .status-badge.approved {
+        background: #1a1a1a;
+        border: 1px solid #444;
+    }
+    /* Application Links Section styling */
+    .app-links-info {
+        background: #1a1a1a;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .app-links-info h4 {
+        color: #fff;
+        margin: 0 0 15px 0;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .app-link-display {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .app-link-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #fff;
+        background: #333;
+    }
+    .app-link-item.email { background: rgba(234, 67, 53, 0.2); border: 1px solid #ea4335; }
+    .app-link-item.whatsapp { background: rgba(37, 211, 102, 0.2); border: 1px solid #25D366; }
+    .app-link-item.telegram { background: rgba(0, 136, 204, 0.2); border: 1px solid #0088cc; }
+    .app-link-item.website { background: rgba(255, 71, 87, 0.2); border: 1px solid #ff4757; }
+    .app-link-item i {
+        font-size: 14px;
+    }
+    .no-links {
+        color: #666;
+        font-size: 13px;
+        font-style: italic;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="edit-form">
+    <div class="form-header">
+        <h2>Edit Job</h2>
+    </div>
+    <form method="POST" action="{{ url_for('edit_job', job_id=job.id) }}">
+        <div class="form-group">
+            <label for="title">Job Title</label>
+            <input type="text" id="title" name="title" value="{{ job.title }}" required>
+        </div>
+        <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" value="{{ job.company }}" required>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="Side Hustles" {% if job.category == 'Side Hustles' %}selected{% endif %}>Side Hustles</option>
+                <option value="Online Jobs" {% if job.category == 'Online Jobs' %}selected{% endif %}>Online Jobs</option>
+                <option value="Freelancing Jobs" {% if job.category == 'Freelancing Jobs' %}selected{% endif %}>Freelancing Jobs</option>
+                <option value="Micro Tasks" {% if job.category == 'Micro Tasks' %}selected{% endif %}>Micro Tasks</option>
+                <option value="Affiliate & Promotion" {% if job.category == 'Affiliate & Promotion' %}selected{% endif %}>Affiliate & Promotion</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required>{{ job.description }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="requirements">Requirements</label>
+            <textarea id="requirements" name="requirements">{{ job.requirements }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="earnings">Earnings</label>
+            <input type="text" id="earnings" name="earnings" value="{{ job.earnings }}">
+        </div>
+        
+        <!-- NEW APPLICATION FIELDS -->
+        <div class="form-group">
+            <label for="apply_email"><i class="fas fa-envelope"></i> Email (for applications)</label>
+            <input type="email" id="apply_email" name="apply_email" value="{{ job.apply_email or '' }}" placeholder="e.g., apply@company.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="apply_whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+            <input type="text" id="apply_whatsapp" name="apply_whatsapp" value="{{ job.apply_whatsapp or '' }}" placeholder="e.g., +1234567890">
+        </div>
+        
+        <div class="form-group">
+            <label for="apply_telegram"><i class="fab fa-telegram"></i> Telegram Username/Number</label>
+            <input type="text" id="apply_telegram" name="apply_telegram" value="{{ job.apply_telegram or '' }}" placeholder="e.g., @username or +1234567890">
+        </div>
+        
+        <div class="form-group">
+            <label for="apply_link"><i class="fas fa-globe"></i> Application Website Link</label>
+            <input type="url" id="apply_link" name="apply_link" value="{{ job.apply_link or '' }}" placeholder="e.g., https://company.com/careers">
+        </div>
+        
+        <div class="form-group">
+            <label for="how_to_apply">How to Apply</label>
+            <textarea id="how_to_apply" name="how_to_apply" required>{{ job.how_to_apply }}</textarea>
+        </div>
+        
+        <div class="status-info">
+            <label>Current Status</label>
+            <div class="status-badge {% if job.status == 'approved' %}approved{% endif %}">
+                {{ job.status }}
+            </div>
+        </div>
+        
+        <button type="submit" class="btn-save">Save Changes</button>
+        <a href="{{ url_for('admin_panel') }}" class="btn-cancel">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - PayNest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        /* Animated Red Circle Background */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #ff4757 0%, #ff6b7a 30%, #ff1744 60%, transparent 100%);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            animation: moveCircle 15s ease-in-out infinite;
+            z-index: 1;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff1744 0%, #ff4757 40%, transparent 100%);
+            border-radius: 50%;
+            bottom: -250px;
+            left: -100px;
+            animation: moveCircle2 18s ease-in-out infinite reverse;
+            z-index: 1;
+        }
+        @keyframes moveCircle {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(100px, -150px); }
+            100% { transform: translate(0, 0); }
+        }
+        @keyframes moveCircle2 {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-120px, 100px); }
+            100% { transform: translate(0, 0); }
+        }
+        /* Container - Dark Theme */
+        .auth-container {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 50px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 71, 87, 0.3);
+            border: 2px solid rgba(255, 71, 87, 0.2);
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.6s ease-out;
+            margin: 20px 0;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        /* Custom scrollbar */
+        .auth-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .auth-container::-webkit-scrollbar-track {
+            background: #242424;
+            border-radius: 4px;
+        }
+        .auth-container::-webkit-scrollbar-thumb {
+            background: #ff4757;
+            border-radius: 4px;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Header */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-logo {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .auth-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .auth-subtitle {
+            font-size: 14px;
+            color: #b0b0b0;
+            font-weight: 400;
+        }
+        /* Terms Content */
+        .terms-content {
+            color: #b0b0b0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .terms-content h2 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+        .terms-content h3 {
+            color: #ff4757;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        .terms-content p {
+            margin-bottom: 12px;
+        }
+        .terms-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .terms-content li {
+            margin-bottom: 8px;
+            list-style: disc;
+        }
+        .terms-content strong {
+            color: #ffffff;
+        }
+        .terms-content a {
+            color: #ff4757;
+            text-decoration: none;
+        }
+        .terms-content a:hover {
+            text-decoration: underline;
+        }
+        .last-updated {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+        /* Back Button */
+        .btn-back {
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.5);
+            width: 100%;
+            margin-top: 30px;
+            text-decoration: none;
+        }
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+            background: linear-gradient(135deg, #ff6b7a 0%, #ff4757 100%);
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .auth-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            .auth-title {
+                font-size: 24px;
+            }
+            .auth-logo {
+                font-size: 42px;
+            }
+            body::before {
+                width: 400px;
+                height: 400px;
+            }
+            body::after {
+                width: 350px;
+                height: 350px;
+            }
+            .terms-content {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Header -->
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fas fa-file-contract"></i>
+            </div>
+            <h1 class="auth-title">Terms & Conditions</h1>
+            <p class="auth-subtitle">Please read our terms carefully</p>
+        </div>
+
+        <!-- Terms Content -->
+        <div class="terms-content">
+    <p>Welcome to PayNest. By accessing or using our platform, you agree to be bound by these Terms and Conditions. Please read them carefully before using our services.</p>
+
+    <h2>1. Platform Overview</h2>
+    <p>PayNest is a multi-purpose digital platform that provides access to:</p>
+    <ul>
+        <li>Job listings (online jobs, freelancing, side hustles, micro tasks)</li>
+        <li>Affiliate opportunities</li>
+        <li>Marketplace services (buying and selling)</li>
+        <li>Future task-based earning features</li>
+    </ul>
+    <p>We do not directly employ users or guarantee income.</p>
+
+    <h2>2. Acceptance of Terms</h2>
+    <p>By registering or using PayNest, you confirm that you agree to these Terms. If you do not agree, you must stop using the platform immediately.</p>
+
+    <h2>3. User Accounts</h2>
+    <ul>
+        <li>You must provide accurate and real information when creating an account</li>
+        <li>You are responsible for your login details and account security</li>
+        <li>You must be at least 18 years old or have permission from a guardian</li>
+        <li>Fake accounts, spam, or misuse will result in account termination</li>
+    </ul>
+
+    <h2>4. Jobs & Marketplace Disclaimer</h2>
+    <p>PayNest only connects users to opportunities. We do not control employers, buyers, sellers, or third-party services.</p>
+    <ul>
+        <li>We do not guarantee job offers or payments</li>
+        <li>We do not guarantee marketplace transactions</li>
+        <li>Users must verify all opportunities before engaging</li>
+    </ul>
+
+    <h2>5. User Responsibility</h2>
+    <ul>
+        <li>Use the platform only for legal purposes</li>
+        <li>Do not upload harmful, fake, or misleading content</li>
+        <li>Do not attempt to exploit or hack the system</li>
+        <li>Do not scam or mislead other users</li>
+    </ul>
+
+    <h2>6. Payments & Earnings</h2>
+    <p>PayNest does not process all payments directly. Some transactions may occur between users and third parties. We are not responsible for disputes between users and external parties.</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>PayNest is not responsible for:</p>
+    <ul>
+        <li>Financial losses</li>
+        <li>Job scams or fake listings</li>
+        <li>User-to-user disputes</li>
+        <li>Third-party actions or websites</li>
+    </ul>
+
+    <h2>8. Account Termination</h2>
+    <p>We reserve the right to suspend or delete accounts that violate these terms without prior notice.</p>
+
+    <h2>9. Changes to Terms</h2>
+    <p>We may update these Terms at any time. Continued use of PayNest means you accept the updated terms.</p>
+
+    <h2>10. Contact</h2>
+    <p>For support or questions:</p>
+    <ul>
+        <li>Email: support@paynest.com</li>
+    </ul>
+
+    <div class="last-updated">
+        Last updated: January 2025
+    </div>
+</div>
+
+        <!-- Back Button -->
+        <a href="/signup" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to signup
+        </a>
+    </div>
+</body>
+</html>

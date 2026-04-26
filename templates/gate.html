@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to PayNest{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Gate Page Specific Styles */
+.gate-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.gate-container {
+    text-align: center;
+    z-index: 10;
+    max-width: 600px;
+}
+
+.gate-logo {
+    font-size: 80px;
+    color: #ff4757;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.gate-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.gate-title span {
+    color: #ff4757;
+}
+
+.gate-subtitle {
+    font-size: 18px;
+    color: #b0b0b0;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.gate-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gate-btn {
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.gate-btn-primary {
+    background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(255, 71, 87, 0.5);
+}
+
+.gate-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 71, 87, 0.6);
+}
+
+.gate-btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 71, 87, 0.5);
+}
+
+.gate-btn-secondary:hover {
+    background: rgba(255, 71, 87, 0.1);
+    border-color: #ff4757;
+}
+
+.gate-features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+
+.gate-feature {
+    text-align: center;
+    color: #b0b0b0;
+}
+
+.gate-feature i {
+    font-size: 32px;
+    color: #ff4757;
+    margin-bottom: 10px;
+}
+
+.gate-feature p {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .gate-title {
+        font-size: 36px;
+    }
+    
+    .gate-subtitle {
+        font-size: 16px;
+    }
+    
+    .gate-logo {
+        font-size: 60px;
+    }
+    
+    .gate-btn {
+        padding: 14px 30px;
+        font-size: 14px;
+    }
+    
+    .gate-features {
+        gap: 25px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gate-page">
+    <div class="gate-container">
+        <div class="gate-logo">
+            <i class="fas fa-wallet"></i>
+        </div>
+        
+        <h1 class="gate-title">Welcome to <span>PayNest</span></h1>
+        
+        <p class="gate-subtitle">
+            Your gateway to earning money online. Find remote jobs, 
+            side hustles, freelancing gigs, and micro tasks - all in one place.
+        </p>
+        
+        <div class="gate-buttons">
+            <a href="{{ url_for('index') }}" class="gate-btn gate-btn-primary">
+                <i class="fas fa-rocket"></i> Explore Jobs
+            </a>
+            <a href="{{ url_for('login') }}" class="gate-btn gate-btn-secondary">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+        
+        <div class="gate-features">
+            <div class="gate-feature">
+                <i class="fas fa-briefcase"></i>
+                <p>Jobs & Gigs</p>
+            </div>
+            <div class="gate-feature">
+                <i class="fas fa-tasks"></i>
+                <p>Micro Tasks</p>
+            </div>
+            <div class="gate-feature">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <p>Earn Daily</p>
+            </div>
+            <div class="gate-feature">
+                <i class="fas fa-shield-halved"></i>
+                <p>Secure Platform</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

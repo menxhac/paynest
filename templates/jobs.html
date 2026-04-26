@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+{% block title %}Jobs - PayNest{% endblock %}
+{% block extra_css %}
+<style>
+/* Jobs Page Styles */
+.jobs-page {
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.page-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+}
+.page-title span {
+    color: #ff4757;
+}
+.page-subtitle {
+    font-size: 16px;
+    color: #b0b0b0;
+}
+/* Filter Tabs */
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.filter-tab {
+    padding: 10px 20px;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 25px;
+    color: #b0b0b0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.filter-tab:hover {
+    border-color: #ff4757;
+    color: #fff;
+}
+.filter-tab.active {
+    background: #ff4757;
+    border-color: #ff4757;
+    color: #fff;
+}
+/* Jobs Grid */
+.jobs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+.job-card {
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+}
+.job-card:hover {
+    border-color: #ff4757;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 71, 87, 0.2);
+}
+.job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+.job-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+    margin-right: 10px;
+    line-height: 1.3;
+}
+.job-category-badge {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.job-company {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.job-company i {
+    color: #ff4757;
+    font-size: 12px;
+}
+.job-earnings {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4caf50;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.job-earnings i {
+    font-size: 14px;
+}
+.job-desc {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+.job-apply-btn {
+    color: #ff4757;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.job-card:hover .job-apply-btn {
+    gap: 10px;
+}
+/* Save Button */
+.save-btn {
+    background: transparent;
+    border: 2px solid #333;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #888;
+    flex-shrink: 0;
+}
+.save-btn:hover {
+    border-color: #ff4757;
+    color: #ff4757;
+}
+.save-btn.saved {
+    border-color: #ffc107;
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+.save-btn i {
+    font-size: 16px;
+}
+/* No Jobs */
+.no-jobs {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+.no-jobs i {
+    font-size: 60px;
+    color: #ff4757;
+    margin-bottom: 20px;
+}
+.no-jobs h3 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 28px;
+    }
+    .jobs-container {
+        grid-template-columns: 1fr;
+    }
+    .filter-tabs {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 10px;
+    }
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="jobs-page">
+    <div class="page-header">
+        <h1 class="page-title">Browse <span>Jobs</span></h1>
+        <p class="page-subtitle">Find your next earning opportunity from our curated list</p>
+    </div>
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <a href="{{ url_for('jobs', category='all') }}" 
+           class="filter-tab {% if current_category == 'all' %}active{% endif %}">
+            All Jobs
+        </a>
+        <a href="{{ url_for('jobs', category='Online Jobs') }}" 
+           class="filter-tab {% if current_category == 'Online Jobs' %}active{% endif %}">
+            Online Jobs
+        </a>
+        <a href="{{ url_for('jobs', category='Side Hustles') }}" 
+           class="filter-tab {% if current_category == 'Side Hustles' %}active{% endif %}">
+            Side Hustles
+        </a>
+        <a href="{{ url_for('jobs', category='Freelancing Jobs') }}" 
+           class="filter-tab {% if current_category == 'Freelancing Jobs' %}active{% endif %}">
+            Freelancing
+        </a>
+        <a href="{{ url_for('jobs', category='Micro Tasks') }}" 
+           class="filter-tab {% if current_category == 'Micro Tasks' %}active{% endif %}">
+            Micro Tasks
+        </a>
+        <a href="{{ url_for('jobs', category='Affiliate & Promotion') }}" 
+           class="filter-tab {% if current_category == 'Affiliate & Promotion' %}active{% endif %}">
+            Affiliate
+        </a>
+    </div>
+    <!-- Jobs Grid -->
+    {% if jobs %}
+    <div class="jobs-container">
+        {% for job in jobs %}
+        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card">
+            <div class="job-card-header">
+                <h3 class="job-title">{{ job.title }}</h3>
+                <button class="save-btn {% if job.id in saved_job_ids %}saved{% endif %}" onclick="event.preventDefault(); event.stopPropagation(); toggleSave(this, {{ job.id }})">
+                    <i class="{% if job.id in saved_job_ids %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                </button>
+            </div>
+            <p class="job-company">
+                <i class="fas fa-building"></i> {{ job.company }}
+            </p>
+            <p class="job-earnings">
+                <i class="fas fa-dollar-sign"></i> {{ job.earnings }}
+            </p>
+            <p class="job-desc">{{ job.description }}</p>
+            <div class="job-footer">
+                <span class="job-apply-btn">
+                    View Details <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-jobs">
+        <i class="fas fa-briefcase"></i>
+        <h3>No Jobs Found</h3>
+        <p>There are no jobs in this category yet. Check back soon!</p>
+    </div>
+    {% endif %}
+</div>
+<script>
+function toggleSave(btn, jobId) {
+    const isCurrentlySaved = btn.classList.contains('saved');
+    
+    // Immediately show yellow when clicked (optimistic UI)
+    if (!isCurrentlySaved) {
+        btn.classList.add('saved');
+        btn.style.borderColor = '#ffc107';
+        btn.style.background = 'rgba(255, 193, 7, 0.2)';
+        btn.style.color = '#ffc107';
+        btn.innerHTML = '<i class="fas fa-bookmark"></i>';
+    } else {
+        btn.classList.remove('saved');
+        btn.style.borderColor = '#333';
+        btn.style.background = 'transparent';
+        btn.style.color = '#888';
+        btn.innerHTML = '<i class="far fa-bookmark"></i>';
+    }
+    
+    // Make server request
+    fetch('/toggle-save/' + jobId, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.success) {
+            // Revert if server request failed
+            if (!isCurrentlySaved) {
+                btn.classList.remove('saved');
+                btn.style.borderColor = '#333';
+                btn.style.background = 'transparent';
+                btn.style.color = '#888';
+                btn.innerHTML = '<i class="far fa-bookmark"></i>';
+            } else {
+                btn.classList.add('saved');
+                btn.style.borderColor = '#ffc107';
+                btn.style.background = 'rgba(255, 193, 7, 0.2)';
+                btn.style.color = '#ffc107';
+                btn.innerHTML = '<i class="fas fa-bookmark"></i>';
+            }
+        }
+    })
+    .catch(() => {
+        // Revert on error
+        if (!isCurrentlySaved) {
+            btn.classList.remove('saved');
+            btn.style.borderColor = '#333';
+            btn.style.background = 'transparent';
+            btn.style.color = '#888';
+            btn.innerHTML = '<i class="far fa-bookmark"></i>';
+        } else {
+            btn.classList.add('saved');
+            btn.style.borderColor = '#ffc107';
+            btn.style.background = 'rgba(255, 193, 7, 0.2)';
+            btn.style.color = '#ffc107';
+            btn.innerHTML = '<i class="fas fa-bookmark"></i>';
+        }
+    });
+}
+</script>
+{% endblock %}

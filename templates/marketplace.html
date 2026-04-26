@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block title %}Marketplace - PayNest{% endblock %}
+
+{% block extra_css %}
+<style>
+    .marketplace-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 60px 20px;
+        text-align: center;
+        border-bottom: 3px solid #ff4757;
+    }
+    
+    .marketplace-hero h1 {
+        font-size: 42px;
+        color: #fff;
+        margin-bottom: 15px;
+    }
+    
+    .marketplace-hero p {
+        font-size: 18px;
+        color: #aaa;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .marketplace-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    
+    .marketplace-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+    
+    .marketplace-tab {
+        padding: 15px 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 71, 87, 0.3);
+        border-radius: 30px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .marketplace-tab:hover,
+    .marketplace-tab.active {
+        background: #ff4757;
+        border-color: #ff4757;
+    }
+    
+    .marketplace-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    
+    .marketplace-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 25px;
+        transition: all 0.3s ease;
+    }
+    
+    .marketplace-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff4757;
+        box-shadow: 0 10px 30px rgba(255, 71, 87, 0.2);
+    }
+    
+    .card-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ff4757, #ff6b81);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    
+    .marketplace-card h3 {
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .marketplace-card p {
+        color: #aaa;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .card-price {
+        font-size: 24px;
+        color: #ff4757;
+        font-weight: 700;
+    }
+    
+    .card-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 2px solid #ff4757;
+        border-radius: 8px;
+        color: #ff4757;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+    
+    .card-btn:hover {
+        background: #ff4757;
+        color: #fff;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #aaa;
+    }
+    
+    .empty-state i {
+        font-size: 60px;
+        color: #ff4757;
+        margin-bottom: 20px;
+    }
+    
+    .empty-state h3 {
+        color: #fff;
+        margin-bottom: 10px;
+    }
+    
+    .cart-summary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 71, 87, 0.3);
+        border-radius: 15px;
+        padding: 30px;
+        margin-top: 40px;
+    }
+    
+    .cart-summary h3 {
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+    
+    .cart-item span {
+        color: #fff;
+    }
+    
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ff4757;
+    }
+    
+    .checkout-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #ff4757, #ff6b81);
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .checkout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="marketplace-hero">
+    <h1><i class="fas fa-shopping-cart"></i> Marketplace</h1>
+    <p>Browse and purchase digital services, tools, and resources</p>
+</div>
+
+<div class="marketplace-container">
+    <div class="marketplace-tabs">
+        <button class="marketplace-tab active" onclick="switchTab('browse')">
+            <i class="fas fa-store"></i> Browse
+        </button>
+        <button class="marketplace-tab" onclick="switchTab('cart')">
+            <i class="fas fa-shopping-basket"></i> My Cart
+        </button>
+    </div>
+    
+    <!-- Browse Tab -->
+    <div id="browse-tab">
+        <div class="marketplace-grid">
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Analytics Pro</h3>
+                <p>Advanced analytics dashboard with real-time insights and reporting</p>
+                <span class="card-price">$29.99</span>
+                <button class="card-btn" onclick="addToCart('Analytics Pro', 29.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                <h3>Marketing Toolkit</h3>
+                <p>Complete marketing tools bundle including email templates and guides</p>
+                <span class="card-price">$19.99</span>
+                <button class="card-btn" onclick="addToCart('Marketing Toolkit', 19.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-video"></i></div>
+                <h3>Video Editor Pro</h3>
+                <p>Professional video editing software with premium effects and transitions</p>
+                <span class="card-price">$49.99</span>
+                <button class="card-btn" onclick="addToCart('Video Editor Pro', 49.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Growth Pack</h3>
+                <p>Business growth strategies and implementation guides</p>
+                <span class="card-price">$39.99</span>
+                <button class="card-btn" onclick="addToCart('Growth Pack', 39.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Security Suite</h3>
+                <p>Complete online security and privacy protection tools</p>
+                <span class="card-price">$24.99</span>
+                <button class="card-btn" onclick="addToCart('Security Suite', 24.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="marketplace-card">
+                <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Learning Bundle</h3>
+                <p>Access to premium courses and tutorials library</p>
+                <span class="card-price">$34.99</span>
+                <button class="card-btn" onclick="addToCart('Learning Bundle', 34.99)">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Tab -->
+    <div id="cart-tab" style="display: none;">
+        <div class="cart-summary">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <div id="cart-items">
+                <div class="empty-state">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Browse our marketplace to find amazing products and services</p>
+                </div>
+            </div>
+            <div id="cart-total-section" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">
+                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    
+    function addToCart(name, price) {
+        cart.push({ name: name, price: price });
+        updateCartBadge();
+        alert(name + ' added to cart!');
+    }
+    
+    function updateCartBadge() {
+        document.querySelector('.cart-badge').textContent = cart.length;
+    }
+    
+    function switchTab(tab) {
+        document.querySelectorAll('.marketplace-tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        if (tab === 'browse') {
+            document.getElementById('browse-tab').style.display = 'block';
+            document.getElementById('cart-tab').style.display = 'none';
+        } else {
+            document.getElementById('browse-tab').style.display = 'none';
+            document.getElementById('cart-tab').style.display = 'block';
+            renderCart();
+        }
+    }
+    
+    function renderCart() {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotalSection = document.getElementById('cart-total-section');
+        
+        if (cart.length === 0) {
+            cartItems.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Browse our marketplace to find amazing products and services</p>
+                </div>
+            `;
+            cartTotalSection.style.display = 'none';
+        } else {
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>$${item.price.toFixed(2)} <i class="fas fa-trash" style="color: #ff4757; cursor: pointer; margin-left: 10px;" onclick="removeFromCart(${index})"></i></span>
+                    </div>
+                `;
+            });
+            cartItems.innerHTML = html;
+            document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+            cartTotalSection.style.display = 'block';
+        }
+    }
+    
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartBadge();
+        renderCart();
+    }
+    
+    function checkout() {
+        alert('Checkout functionality coming soon!');
+    }
+</script>
+{% endblock %}

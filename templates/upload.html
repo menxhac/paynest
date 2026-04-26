@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}Submit Job - PayNest{% endblock %}
+{% block extra_css %}
+<style>
+/* Upload Page */
+.upload-page {
+    padding: 30px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.upload-container {
+    background: #1a1a1a;
+    border: 2px solid rgba(255, 71, 87, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+}
+.page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.page-title span {
+    color: #ff4757;
+}
+.page-subtitle {
+    font-size: 16px;
+    color: #b0b0b0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.upload-form .form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.upload-form .form-group label i {
+    color: #ff4757;
+}
+.upload-form .form-group input,
+.upload-form .form-group select,
+.upload-form .form-group textarea {
+    padding: 14px 18px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    background: #242424;
+    color: #fff;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+.upload-form .form-group input:focus,
+.upload-form .form-group select:focus,
+.upload-form .form-group textarea:focus {
+    outline: none;
+    border-color: #ff4757;
+    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);
+}
+.upload-form .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+.upload-form .form-group select {
+    cursor: pointer;
+}
+.upload-form .form-group select option {
+    background: #242424;
+    color: #fff;
+}
+.submit-btn {
+    padding: 16px;
+    background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+}
+.success-message {
+    text-align: center;
+    padding: 40px;
+}
+.success-message i {
+    font-size: 60px;
+    color: #4caf50;
+    margin-bottom: 20px;
+}
+.success-message h3 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+.success-message p {
+    color: #b0b0b0;
+    margin-bottom: 20px;
+}
+.success-message a {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #ff4757;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+@media (max-width: 600px) {
+    .upload-container {
+        padding: 25px;
+    }
+    .page-title {
+        font-size: 26px;
+    }
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="upload-page">
+    <div class="upload-container">
+        {% if success %}
+        <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <h3>Job Submitted Successfully!</h3>
+            <p>Your job listing has been submitted for review. It will be visible once approved by our team.</p>
+            <a href="{{ url_for('index') }}">Back to Home</a>
+        </div>
+        {% else %}
+        <h1 class="page-title">Submit <span>Job</span></h1>
+        <p class="page-subtitle">Share an earning opportunity with the PayNest community</p>
+        <form method="POST" class="upload-form">
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-briefcase"></i> Job Title
+                </label>
+                <input type="text" id="title" name="title" placeholder="e.g., Chat Support Agent" required>
+            </div>
+            <div class="form-group">
+                <label for="company">
+                    <i class="fas fa-building"></i> Company / Platform Name
+                </label>
+                <input type="text" id="company" name="company" placeholder="e.g., TechConnect Inc." required>
+            </div>
+            <div class="form-group">
+                <label for="category">
+                    <i class="fas fa-folder"></i> Category
+                </label>
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Online Jobs">Online Jobs</option>
+                    <option value="Side Hustles">Side Hustles</option>
+                    <option value="Freelancing Jobs">Freelancing Jobs</option>
+                    <option value="Micro Tasks">Micro Tasks</option>
+                    <option value="Affiliate & Promotion">Affiliate & Promotion</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">
+                    <i class="fas fa-align-left"></i> Job Description
+                </label>
+                <textarea id="description" name="description" placeholder="Describe the job responsibilities and duties..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="requirements">
+                    <i class="fas fa-check-circle"></i> Requirements
+                </label>
+                <input type="text" id="requirements" name="requirements" placeholder="e.g., Good English, reliable internet">
+            </div>
+            <div class="form-group">
+                <label for="earnings">
+                    <i class="fas fa-dollar-sign"></i> Earnings
+                </label>
+                <input type="text" id="earnings" name="earnings" placeholder="e.g., $5 - $15 per hour" required>
+            </div>
+            
+            <!-- NEW APPLICATION FIELDS -->
+            <div class="form-group">
+                <label for="apply_email">
+                    <i class="fas fa-envelope"></i> Email (for applications)
+                </label>
+                <input type="email" id="apply_email" name="apply_email" placeholder="e.g., apply@company.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="apply_whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Number
+                </label>
+                <input type="text" id="apply_whatsapp" name="apply_whatsapp" placeholder="e.g., +1234567890">
+            </div>
+            
+            <div class="form-group">
+                <label for="apply_telegram">
+                    <i class="fab fa-telegram"></i> Telegram Username/Number
+                </label>
+                <input type="text" id="apply_telegram" name="apply_telegram" placeholder="e.g., @username or +1234567890">
+            </div>
+            
+            <div class="form-group">
+                <label for="apply_link">
+                    <i class="fas fa-globe"></i> Application Website Link
+                </label>
+                <input type="url" id="apply_link" name="apply_link" placeholder="e.g., https://company.com/careers">
+            </div>
+            
+            <div class="form-group">
+                <label for="how_to_apply">
+                    <i class="fas fa-paper-plane"></i> How to Apply (Description)
+                </label>
+                <input type="text" id="how_to_apply" name="how_to_apply" placeholder="e.g., Email resume to email@example.com" required>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Submit Job
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

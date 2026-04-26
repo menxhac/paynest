@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Task Details - PayNest{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Coming Soon Page */
+.coming-soon-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.coming-soon-container {
+    text-align: center;
+    background: #1a1a1a;
+    border: 2px solid rgba(255, 71, 87, 0.2);
+    border-radius: 24px;
+    padding: 60px 40px;
+    max-width: 500px;
+}
+
+.coming-soon-icon {
+    font-size: 80px;
+    color: #ff4757;
+    margin-bottom: 25px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.coming-soon-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.coming-soon-title span {
+    color: #ff4757;
+}
+
+.coming-soon-desc {
+    font-size: 16px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .coming-soon-container {
+        padding: 40px 25px;
+    }
+    
+    .coming-soon-title {
+        font-size: 26px;
+    }
+    
+    .coming-soon-icon {
+        font-size: 60px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="coming-soon-page">
+    <div class="coming-soon-container">
+        <div class="coming-soon-icon">
+            <i class="fas fa-tasks"></i>
+        </div>
+        
+        <h1 class="coming-soon-title">
+            Task <span>Coming Soon</span>
+        </h1>
+        
+        <p class="coming-soon-desc">
+            This feature is under development. Check back soon for task details 
+            and opportunities to earn!
+        </p>
+        
+        <a href="{{ url_for('tasks') }}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Tasks
+        </a>
+    </div>
+</div>
+{% endblock %}

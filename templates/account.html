@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+{% block title %}My Account - PayNest{% endblock %}
+{% block extra_css %}<style>/* Account Page Styles */.account-page {    padding: 30px 20px;    max-width: 900px;    margin: 0 auto;}
+.account-header {    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);    border: 2px solid rgba(255, 71, 87, 0.2);    border-radius: 20px;    padding: 40px;    margin-bottom: 30px;    text-align: center;}
+.profile-avatar {    width: 120px;    height: 120px;    background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);    border-radius: 50%;    display: flex;    align-items: center;    justify-content: center;    font-size: 50px;    color: white;    margin: 0 auto 20px;    border: 4px solid rgba(255, 71, 87, 0.3);}
+.account-name {    font-size: 28px;    font-weight: 800;    color: #fff;    margin-bottom: 5px;}
+.account-email {    font-size: 16px;    color: #888;    margin-bottom: 15px;    display: flex;    align-items: center;    justify-content: center;    gap: 8px;}
+.verified-badge {    color: #00ff00;    font-size: 12px;    font-weight: 700;    background: rgba(0, 255, 0, 0.15);    padding: 4px 10px;    border-radius: 12px;    text-transform: uppercase;    letter-spacing: 0.5px;    display: inline-flex;    align-items: center;    margin-left: 8px;    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);}
+.account-role {    display: inline-block;    background: rgba(255, 71, 87, 0.2);    color: #ff4757;    padding: 6px 16px;    border-radius: 20px;    font-size: 14px;    font-weight: 600;    text-transform: capitalize;}
+.account-stats {    display: flex;    justify-content: center;    gap: 40px;    margin-top: 25px;    flex-wrap: wrap;}
+.stat-item {    text-align: center;}
+.stat-number {    font-size: 24px;    font-weight: 700;    color: #ff4757;}
+.stat-label {    font-size: 13px;    color: #888;}
+/* Account Sections */.account-sections {    display: grid;    gap: 25px;}
+.account-section {    background: #1a1a1a;    border: 2px solid #333;    border-radius: 16px;    padding: 30px;}
+.section-header {    display: flex;    justify-content: space-between;    align-items: center;    margin-bottom: 20px;}
+.section-title {    font-size: 20px;    font-weight: 700;    color: #fff;    display: flex;    align-items: center;    gap: 10px;}
+.section-title i {    color: #ff4757;}
+.section-edit-btn {    background: transparent;    border: 1px solid #ff4757;    color: #ff4757;    padding: 8px 16px;    border-radius: 8px;    font-size: 13px;    font-weight: 600;    cursor: pointer;    transition: all 0.3s ease;    font-family: 'Poppins', sans-serif;}
+.section-edit-btn:hover {    background: #ff4757;    color: #fff;}
+/* Profile Info */.profile-info {    display: grid;    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));    gap: 20px;}
+.profile-item {    background: #242424;    padding: 15px;    border-radius: 10px;}
+.profile-label {    font-size: 12px;    color: #888;    margin-bottom: 5px;    text-transform: uppercase;    letter-spacing: 1px;}
+.profile-value {    font-size: 15px;    color: #fff;}
+.profile-value.empty {    color: #666;    font-style: italic;}
+/* Form Styles */.account-form {    display: flex;    flex-direction: column;    gap: 20px;}
+.form-row {    display: grid;    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));    gap: 20px;}
+.form-group {    display: flex;    flex-direction: column;    gap: 8px;}
+.form-group label {    font-size: 14px;    font-weight: 600;    color: #fff;}
+.form-group input,.form-group textarea {    padding: 12px 16px;    border: 2px solid #333;    border-radius: 10px;    font-size: 14px;    font-family: 'Poppins', sans-serif;    background: #242424;    color: #fff;    transition: all 0.3s ease;}
+.form-group input:focus,.form-group textarea:focus {    outline: none;    border-color: #ff4757;    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);}
+.form-group textarea {    min-height: 100px;    resize: vertical;}
+.form-actions {    display: flex;    gap: 15px;    flex-wrap: wrap;}
+.btn-save {    padding: 12px 24px;    background: linear-gradient(135deg, #ff4757 0%, #ff1744 100%);    color: white;    border: none;    border-radius: 10px;    font-size: 14px;    font-weight: 600;    cursor: pointer;    transition: all 0.3s ease;    font-family: 'Poppins', sans-serif;}
+.btn-save:hover {    transform: translateY(-2px);    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);}
+.btn-cancel {    padding: 12px 24px;    background: transparent;    color: #888;    border: 2px solid #333;    border-radius: 10px;    font-size: 14px;    font-weight: 600;    cursor: pointer;    transition: all 0.3s ease;    font-family: 'Poppins', sans-serif;}
+.btn-cancel:hover {    border-color: #666;    color: #fff;}
+/* Password Change */.password-form {    display: flex;    flex-direction: column;    gap: 20px;    max-width: 400px;}
+/* Saved Jobs */.saved-jobs-list {    display: grid;    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));    gap: 15px;}
+.saved-job-card {    background: #242424;    border: 2px solid #333;    border-radius: 12px;    padding: 20px;    transition: all 0.3s ease;    text-decoration: none;    display: block;}
+.saved-job-card:hover {    border-color: #ff4757;    transform: translateY(-3px);}
+.saved-job-title {    font-size: 16px;    font-weight: 700;    color: #fff;    margin-bottom: 8px;}
+.saved-job-company {    font-size: 14px;    color: #888;    margin-bottom: 10px;}
+.saved-job-earnings {    font-size: 15px;    font-weight: 600;    color: #4caf50;}
+.saved-job-remove {    margin-top: 12px;    background: transparent;    border: 1px solid #ff4757;    color: #ff4757;    padding: 8px 12px;    border-radius: 6px;    font-size: 12px;    cursor: pointer;    transition: all 0.3s ease;    font-family: 'Poppins', sans-serif;    width: 100%;}
+.saved-job-remove:hover {    background: #ff4757;    color: #fff;}
+.no-saved-jobs {    text-align: center;    padding: 40px;    color: #666;}
+.no-saved-jobs i {    font-size: 50px;    color: #ff4757;    margin-bottom: 15px;}
+/* Delete Account */.danger-zone {    border: 2px solid rgba(255, 71, 87, 0.3) !important;}
+.danger-zone .section-title {    color: #ff4757;}
+.danger-zone .section-title i {    color: #ff4757;}
+.danger-text {    color: #888;    font-size: 14px;    margin-bottom: 15px;}
+.btn-delete {    padding: 12px 24px;    background: #dc3545;    color: white;    border: none;    border-radius: 10px;    font-size: 14px;    font-weight: 600;    cursor: pointer;    transition: all 0.3s ease;    font-family: 'Poppins', sans-serif;}
+.btn-delete:hover {    background: #c82333;    transform: translateY(-2px);}
+/* Alerts */.form-alert {    padding: 12px 16px;    border-radius: 10px;    font-size: 14px;    display: none;}
+.form-alert.success {    background-color: rgba(76, 175, 80, 0.2);    color: #4caf50;    border-left: 4px solid #4caf50;}
+.form-alert.error {    background-color: rgba(255, 71, 87, 0.2);    color: #ff6b7a;    border-left: 4px solid #ff4757;}
+/* Hidden sections */.section-content {    display: block;}
+.section-form {    display: none;}
+.section-content.hidden {    display: none;}
+.section-form.active {    display: block;}
+@media (max-width: 600px) {    .account-header {        padding: 30px 20px;    }        .profile-avatar {        width: 100px;        height: 100px;        font-size: 40px;    }        .account-name {        font-size: 24px;    }        .account-stats {        gap: 25px;    }        .account-section {        padding: 20px;    }}</style>{% endblock %}
+{% block content %}<div class="account-page">
+    <!-- Account Header -->
+    <div class="account-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <h1 class="account-name">{{ user.name }}</h1>
+        <p class="account-email">
+            {{ user.email }}
+            <span class="verified-badge">(verified)</span>
+        </p>
+        <span class="account-role">{{ user.role }}</span>
+        
+        <div class="account-stats">
+            <div class="stat-item">
+                <div class="stat-number">{{ user.saved_jobs|length }}</div>
+                <div class="stat-label">Saved Jobs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ user.jobs_applied|length }}</div>
+                <div class="stat-label">Applications</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ user.created_at[:10] if user.created_at else 'N/A' }}</div>
+                <div class="stat-label">Member Since</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Account Sections -->
+    <div class="account-sections">
+        <!-- Profile Section -->
+        <div class="account-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user-circle"></i> Profile Information
+                </h2>
+                <button class="section-edit-btn" onclick="toggleSection('profile')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            
+            <div id="profileContent" class="section-content">
+                <div class="profile-info">
+                    <div class="profile-item">
+                        <div class="profile-label">Full Name</div>
+                        <div class="profile-value">{{ user.name }}</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Email</div>
+                        <div class="profile-value">
+                            {{ user.email }}
+                            <i class="fas fa-check-circle" style="color: #4caf50; margin-left: 5px;"></i>
+                        </div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Phone</div>
+                        <div class="profile-value {% if not user.phone %}empty{% endif %}">
+                            {{ user.phone if user.phone else 'Not set' }}
+                        </div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Location</div>
+                        <div class="profile-value {% if not user.location %}empty{% endif %}">
+                            {{ user.location if user.location else 'Not set' }}
+                        </div>
+                    </div>
+                    <div class="profile-item" style="grid-column: 1 / -1;">
+                        <div class="profile-label">Bio</div>
+                        <div class="profile-value {% if not user.bio %}empty{% endif %}">
+                            {{ user.bio if user.bio else 'No bio added yet' }}
+                        </div>
+                    </div>
+                    {% if user.skills %}
+                    <div class="profile-item" style="grid-column: 1 / -1;">
+                        <div class="profile-label">Skills</div>
+                        <div class="profile-value">
+                            {% for skill in user.skills %}
+                                <span style="background: rgba(255,71,87,0.2); color: #ff4757; padding: 4px 10px; border-radius: 15px; font-size: 12px; margin-right: 5px; display: inline-block; margin-bottom: 5px;">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div id="profileForm" class="section-form">
+                <div class="form-alert" id="profileAlert"></div>
+                <form class="account-form" onsubmit="updateProfile(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="{{ user.name }}">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="profilePhone" value="{{ user.phone if user.phone else '' }}" placeholder="Enter phone number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="profileLocation" value="{{ user.location if user.location else '' }}" placeholder="e.g., Lagos, Nigeria">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="profileBio" placeholder="Tell us about yourself...">{{ user.bio if user.bio else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Skills (comma separated)</label>
+                        <input type="text" id="profileSkills" value="{{ user.skills|join(', ') if user.skills else '' }}" placeholder="e.g., Writing, Design, Marketing">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button type="button" class="btn-cancel" onclick="toggleSection('profile')">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Change Password Section -->
+        <div class="account-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-lock"></i> Change Password
+                </h2>
+                <button class="section-edit-btn" onclick="toggleSection('password')">
+                    <i class="fas fa-edit"></i> Change
+                </button>
+            </div>
+            
+            <div id="passwordContent" class="section-content">
+                <p style="color: #888; font-size: 14px;">Password last changed: Never</p>
+            </div>
+            
+            <div id="passwordForm" class="section-form">
+                <div class="form-alert" id="passwordAlert"></div>
+                <form class="password-form" onsubmit="changePassword(event)">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-key"></i> Update Password
+                        </button>
+                        <button type="button" class="btn-cancel" onclick="toggleSection('password')">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Saved Jobs Section -->
+        <div class="account-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-bookmark"></i> Saved Jobs
+                </h2>
+            </div>
+            
+            {% if saved_jobs %}
+            <div class="saved-jobs-list">
+                {% for job in saved_jobs %}
+                <a href="{{ url_for('job_detail', job_id=job.id) }}" class="saved-job-card">
+                    <h3 class="saved-job-title">{{ job.title }}</h3>
+                    <p class="saved-job-company">{{ job.company }}</p>
+                    <p class="saved-job-earnings">{{ job.earnings }}</p>
+                    <button class="saved-job-remove" onclick="event.preventDefault(); removeSavedJob('{{ job.id }}')">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-saved-jobs">
+                <i class="fas fa-bookmark"></i>
+                <h3>No Saved Jobs</h3>
+                <p>Start browsing jobs and save your favorites!</p>
+                <a href="{{ url_for('jobs') }}" class="btn-save" style="display: inline-block; margin-top: 15px;">
+                    Browse Jobs
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Delete Account Section -->
+        <div class="account-section danger-zone">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-exclamation-triangle"></i> Danger Zone
+                </h2>
+            </div>
+            
+            <p class="danger-text">Once you delete your account, there is no going back. All your data will be permanently removed.</p>
+            
+            <button class="btn-delete" onclick="showDeleteModal()">
+                <i class="fas fa-trash"></i> Delete My Account
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Account Modal -->
+<div id="deleteModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+    <div style="background: #1a1a1a; border: 2px solid #ff4757; border-radius: 16px; padding: 30px; max-width: 400px; text-align: center;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 50px; color: #ff4757; margin-bottom: 20px;"></i>
+        <h3 style="color: #fff; margin-bottom: 15px;">Delete Account?</h3>
+        <p style="color: #888; margin-bottom: 20px;">This action cannot be undone. Enter your password to confirm.</p>
+        <div class="form-alert" id="deleteAlert" style="text-align: left; margin-bottom: 15px;"></div>
+        <input type="password" id="deletePassword" placeholder="Enter your password" style="width: 100%; padding: 12px; border: 2px solid #333; border-radius: 10px; background: #242424; color: #fff; font-family: 'Poppins', sans-serif; margin-bottom: 20px;">
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <button onclick="deleteAccount()" class="btn-delete">Yes, Delete</button>
+            <button onclick="closeDeleteModal()" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>// Toggle between view and edit modes
+function toggleSection(section) {
+    const content = document.getElementById(section + 'Content');
+    const form = document.getElementById(section + 'Form');
+    
+    if (form.classList.contains('active')) {
+        form.classList.remove('active');
+        content.classList.remove('hidden');
+    } else {
+        form.classList.add('active');
+        content.classList.add('hidden');
+    }
+}
+
+// Update Profile
+async function updateProfile(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('profileName').value.trim();
+    const phone = document.getElementById('profilePhone').value.trim();
+    const location = document.getElementById('profileLocation').value.trim();
+    const bio = document.getElementById('profileBio').value.trim();
+    const skillsStr = document.getElementById('profileSkills').value.trim();
+    
+    const skills = skillsStr ? skillsStr.split(',').map(s => s.trim()).filter(s => s) : [];
+    
+    const alertEl = document.getElementById('profileAlert');
+    
+    try {
+        const response = await fetch('{{ url_for("update_profile") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, phone, location, bio, skills })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            alertEl.className = 'form-alert success';
+            alertEl.textContent = data.message;
+            alertEl.style.display = 'block';
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            alertEl.className = 'form-alert error';
+            alertEl.textContent = data.message;
+            alertEl.style.display = 'block';
+        }
+    } catch (error) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'An error occurred. Please try again.';
+        alertEl.style.display = 'block';
+    }
+}
+
+// Change Password - redirects to verify-password-change page
+async function changePassword(e) {
+    e.preventDefault();
+    
+    const currentPassword = document.getElementById('currentPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    const alertEl = document.getElementById('passwordAlert');
+    
+    // Validate passwords match
+    if (newPassword !== confirmPassword) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'New passwords do not match';
+        alertEl.style.display = 'block';
+        return;
+    }
+    
+    // Validate password strength
+    if (newPassword.length < 6) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'Password must be at least 6 characters';
+        alertEl.style.display = 'block';
+        return;
+    }
+    
+    try {
+        const response = await fetch('{{ url_for("change_password") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword, newPassword, confirmPassword })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Show success message and redirect to verify-password-change
+            alertEl.className = 'form-alert success';
+            alertEl.textContent = 'Verification code sent to your email! Redirecting...';
+            alertEl.style.display = 'block';
+            
+            // Clear the form
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            // Redirect to verify-password-change page after a short delay
+            setTimeout(() => {
+                window.location.href = '/verify-password-change';
+            }, 1500);
+        } else {
+            alertEl.className = 'form-alert error';
+            alertEl.textContent = data.message;
+            alertEl.style.display = 'block';
+        }
+    } catch (error) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'An error occurred. Please try again.';
+        alertEl.style.display = 'block';
+    }
+}
+
+// Remove Saved Job
+async function removeSavedJob(jobId) {
+    if (!confirm('Remove this job from saved?')) return;
+    
+    try {
+        const response = await fetch('/account/save-job/' + jobId, {
+            method: 'POST'
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            location.reload();
+        } else {
+            alert(data.message);
+        }
+    } catch (error) {
+        alert('An error occurred');
+    }
+}
+
+// Delete Account Modal
+function showDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'flex';
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+    document.getElementById('deletePassword').value = '';
+    document.getElementById('deleteAlert').style.display = 'none';
+}
+
+async function deleteAccount() {
+    const password = document.getElementById('deletePassword').value;
+    const alertEl = document.getElementById('deleteAlert');
+    
+    if (!password) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'Please enter your password';
+        alertEl.style.display = 'block';
+        return;
+    }
+    
+    try {
+        const response = await fetch('{{ url_for("delete_account") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            alert('Account deleted successfully');
+            window.location.href = data.redirect;
+        } else {
+            alertEl.className = 'form-alert error';
+            alertEl.textContent = data.message;
+            alertEl.style.display = 'block';
+        }
+    } catch (error) {
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'An error occurred';
+        alertEl.style.display = 'block';
+    }
+}
+
+// Close modal when clicking outside
+document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeDeleteModal();
+    }
+});</script>{% endblock %}
